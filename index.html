@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jarurat Care – Healthcare Support</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-dark: #0F6E56;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --gray: #5F5E5A;
+    --gray-light: #F1EFE8;
+    --text: #1a1a1a;
+    --text-muted: #5F5E5A;
+    --border: rgba(0,0,0,0.12);
+    --radius: 12px;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--font);
+    color: var(--text);
+    background: #f8faf9;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--teal-dark); }
+  .logo svg { width: 32px; height: 32px; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta { background: var(--teal); color: white; border: none; padding: 8px 20px; border-radius: 8px; font-size: 0.9rem; cursor: pointer; font-weight: 500; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--teal-dark); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    color: white;
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+  .hero .badge { display: inline-block; background: rgba(255,255,255,0.2); border-radius: 99px; padding: 4px 14px; font-size: 0.8rem; margin-bottom: 1.5rem; letter-spacing: 0.05em; }
+  .hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+  .hero p { font-size: 1.1rem; opacity: 0.9; max-width: 560px; margin: 0 auto 2.5rem; line-height: 1.7; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: white; color: var(--teal-dark); border: none; padding: 12px 28px; border-radius: 8px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+  .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.6); padding: 12px 28px; border-radius: 8px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: border-color 0.2s; }
+  .btn-outline:hover { border-color: white; }
+
+  /* STATS */
+  .stats { background: white; padding: 2rem; border-bottom: 1px solid var(--border); }
+  .stats-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem; text-align: center; }
+  .stat-num { font-size: 2rem; font-weight: 700; color: var(--teal); }
+  .stat-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* SECTIONS */
+  section { padding: 4rem 2rem; }
+  .section-inner { max-width: 960px; margin: 0 auto; }
+  .section-tag { font-size: 0.8rem; font-weight: 600; color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+  .section-title { font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 700; margin-bottom: 0.75rem; }
+  .section-sub { color: var(--text-muted); line-height: 1.7; max-width: 580px; margin-bottom: 2.5rem; }
+
+  /* CARDS GRID */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+  .card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; transition: box-shadow 0.2s, transform 0.2s; }
+  .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  .card-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--teal-light); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 1.3rem; }
+  .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* FORM SECTION */
+  #register { background: white; }
+  .form-tabs { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 2rem; width: fit-content; }
+  .tab { padding: 10px 24px; border: none; background: white; color: var(--text-muted); cursor: pointer; font-size: 0.9rem; font-family: var(--font); transition: background 0.2s, color 0.2s; }
+  .tab.active { background: var(--teal); color: white; font-weight: 500; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-full { grid-column: 1 / -1; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 0.88rem; font-weight: 500; color: var(--text); }
+  .form-group input, .form-group select, .form-group textarea {
+    border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px;
+    font-size: 0.95rem; font-family: var(--font); color: var(--text);
+    background: white; transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--teal); box-shadow: 0 0 0 3px rgba(29,158,117,0.12);
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-submit { background: var(--teal); color: white; border: none; padding: 13px 32px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 0.5rem; transition: background 0.2s, transform 0.15s; }
+  .form-submit:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+  /* AI CHATBOT */
+  #ai-help { background: var(--gray-light); }
+  .chat-wrapper { background: white; border: 1px solid var(--border); border-radius: var(--radius); max-width: 680px; overflow: hidden; }
+  .chat-header { background: var(--teal); color: white; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 12px; }
+  .chat-avatar { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+  .chat-header-info h4 { font-size: 0.95rem; font-weight: 600; }
+  .chat-header-info p { font-size: 0.8rem; opacity: 0.8; }
+  .online-dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; margin-left: auto; flex-shrink: 0; }
+  .chat-messages { padding: 1.25rem; height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
+  .msg { max-width: 80%; }
+  .msg.bot { align-self: flex-start; }
+  .msg.user { align-self: flex-end; }
+  .msg-bubble { padding: 10px 14px; border-radius: 12px; font-size: 0.9rem; line-height: 1.5; }
+  .bot .msg-bubble { background: var(--teal-light); color: var(--teal-dark); border-bottom-left-radius: 4px; }
+  .user .msg-bubble { background: var(--teal); color: white; border-bottom-right-radius: 4px; }
+  .msg-time { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+  .user .msg-time { text-align: right; }
+  .chat-input-row { display: flex; gap: 8px; padding: 1rem; border-top: 1px solid var(--border); }
+  .chat-input { flex: 1; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; font-family: var(--font); outline: none; }
+  .chat-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(29,158,117,0.12); }
+  .chat-send { background: var(--teal); color: white; border: none; border-radius: 8px; padding: 10px 18px; font-size: 0.95rem; cursor: pointer; transition: background 0.2s; }
+  .chat-send:hover { background: var(--teal-dark); }
+  .quick-chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 1rem 0.75rem; }
+  .chip { background: var(--teal-light); color: var(--teal-dark); border: 1px solid rgba(29,158,117,0.2); border-radius: 99px; padding: 5px 14px; font-size: 0.8rem; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
+  .chip:hover { background: #9FE1CB; }
+  .typing { display: flex; gap: 4px; align-items: center; padding: 10px 14px; background: var(--teal-light); border-radius: 12px; border-bottom-left-radius: 4px; width: fit-content; }
+  .typing span { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; animation: bounce 1.2s infinite; }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+  /* SUCCESS TOAST */
+  #toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--teal-dark); color: white; padding: 12px 20px; border-radius: 10px; font-size: 0.9rem; font-weight: 500; opacity: 0; transform: translateY(8px); transition: all 0.3s; pointer-events: none; z-index: 9999; }
+  #toast.show { opacity: 1; transform: translateY(0); }
+
+  /* FOOTER */
+  footer { background: #1a2e25; color: rgba(255,255,255,0.7); padding: 2.5rem 2rem; text-align: center; font-size: 0.88rem; line-height: 1.8; }
+  footer strong { color: white; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero { padding: 3rem 1.5rem; }
+    section { padding: 2.5rem 1.25rem; }
+  }
+
+  /* SCROLL SMOOTH */
+  html { scroll-behavior: smooth; }
+  .form-pane { display: none; }
+  .form-pane.active { display: contents; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="32" height="32" rx="8" fill="#1D9E75"/>
+      <path d="M16 8v16M8 16h16" stroke="white" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    Jarurat Care
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#register">Register</a>
+    <a href="#ai-help">AI Help Desk</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">Get Support</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">🌿 NGO Healthcare Initiative</div>
+  <h1>Healthcare support<br>for every Indian who needs it</h1>
+  <p>Connecting patients with volunteers, doctors, and resources — powered by compassion and a little AI.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="setTab('patient')">I Need Help</button>
+    <button class="btn-outline" onclick="setTab('volunteer')">I Want to Volunteer</button>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-grid">
+    <div><div class="stat-num">2,400+</div><div class="stat-label">Patients Supported</div></div>
+    <div><div class="stat-num">380</div><div class="stat-label">Active Volunteers</div></div>
+    <div><div class="stat-num">14</div><div class="stat-label">Cities Covered</div></div>
+    <div><div class="stat-num">24/7</div><div class="stat-label">AI Help Available</div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-title">How Jarurat Care helps communities</h2>
+    <p class="section-sub">From doorstep medicine delivery to mental health check-ins, our volunteer network bridges the gap in healthcare access.</p>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon">🏥</div><h3>Patient Support</h3><p>Connecting patients with nearby volunteers for transport, medicine pickup, and hospital navigation.</p></div>
+      <div class="card"><div class="card-icon">🩺</div><h3>Tele-Consultation</h3><p>Free video sessions with empanelled doctors for rural and semi-urban patients who can't visit clinics.</p></div>
+      <div class="card"><div class="card-icon">💊</div><h3>Medicine Aid</h3><p>Subsidised or free medicines for BPL families through our pharmaceutical partners and donor network.</p></div>
+      <div class="card"><div class="card-icon">🤝</div><h3>Volunteer Network</h3><p>Join 380+ healthcare volunteers — doctors, nurses, students, or anyone with a will to care.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION FORM -->
+<section id="register" style="background:white;">
+  <div class="section-inner">
+    <div class="section-tag">Get Involved</div>
+    <h2 class="section-title">Register with Jarurat Care</h2>
+    <p class="section-sub">Whether you need support or want to give it — fill the form below and we'll reach out within 24 hours.</p>
+
+    <div class="form-tabs">
+      <button class="tab active" id="tab-patient" onclick="setTab('patient')">Patient / Family</button>
+      <button class="tab" id="tab-volunteer" onclick="setTab('volunteer')">Volunteer</button>
+      <button class="tab" id="tab-contact" onclick="setTab('contact')">General Contact</button>
+    </div>
+
+    <form id="mainForm" onsubmit="handleSubmit(event)">
+      <div class="form-grid">
+
+        <!-- PATIENT FIELDS -->
+        <div class="form-pane active" id="pane-patient">
+          <div class="form-group"><label>Full Name *</label><input type="text" name="name" placeholder="Ramesh Kumar" required /></div>
+          <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" placeholder="+91 98765 43210" required /></div>
+          <div class="form-group"><label>City / District *</label><input type="text" name="city" placeholder="Pune, Maharashtra" required /></div>
+          <div class="form-group"><label>Type of Support Needed *</label>
+            <select name="support_type" required>
+              <option value="">Select…</option>
+              <option>Medicine / pharmacy help</option>
+              <option>Transport to hospital</option>
+              <option>Doctor consultation</option>
+              <option>Mental health support</option>
+              <option>Post-surgery home care</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group form-full"><label>Brief Description of Need</label><textarea name="description" placeholder="Describe the kind of support you're looking for…"></textarea></div>
+        </div>
+
+        <!-- VOLUNTEER FIELDS -->
+        <div class="form-pane" id="pane-volunteer">
+          <div class="form-group"><label>Full Name *</label><input type="text" name="v_name" placeholder="Dr. Priya Sharma" /></div>
+          <div class="form-group"><label>Email Address *</label><input type="email" name="v_email" placeholder="priya@example.com" /></div>
+          <div class="form-group"><label>Profession / Role *</label>
+            <select name="v_role">
+              <option value="">Select…</option>
+              <option>Doctor / Physician</option>
+              <option>Nurse / Paramedic</option>
+              <option>Medical Student</option>
+              <option>Social Worker</option>
+              <option>Driver / Transport</option>
+              <option>General Volunteer</option>
+            </select>
+          </div>
+          <div class="form-group"><label>City *</label><input type="text" name="v_city" placeholder="Bengaluru, Karnataka" /></div>
+          <div class="form-group"><label>Hours Available per Week</label>
+            <select name="v_hours">
+              <option>1–3 hours</option>
+              <option>4–8 hours</option>
+              <option>8+ hours</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Languages You Speak</label><input type="text" name="v_languages" placeholder="Hindi, Kannada, English" /></div>
+        </div>
+
+        <!-- CONTACT FIELDS -->
+        <div class="form-pane" id="pane-contact">
+          <div class="form-group"><label>Your Name *</label><input type="text" name="c_name" placeholder="Your full name" /></div>
+          <div class="form-group"><label>Email *</label><input type="email" name="c_email" placeholder="you@example.com" /></div>
+          <div class="form-group form-full"><label>Subject</label><input type="text" name="c_subject" placeholder="Partnership / Media / Donation enquiry…" /></div>
+          <div class="form-group form-full"><label>Message *</label><textarea name="c_message" placeholder="How can we help you?" style="min-height:130px;"></textarea></div>
+        </div>
+
+      </div>
+      <button type="submit" class="form-submit">Submit →</button>
+    </form>
+  </div>
+</section>
+
+<!-- AI HELP DESK -->
+<section id="ai-help">
+  <div class="section-inner">
+    <div class="section-tag">AI Feature</div>
+    <h2 class="section-title">AI Health Help Desk</h2>
+    <p class="section-sub">Ask common health questions, learn about our services, or get guided to the right support — our AI assistant answers instantly, 24/7.</p>
+
+    <div class="chat-wrapper">
+      <div class="chat-header">
+        <div class="chat-avatar">🤖</div>
+        <div class="chat-header-info">
+          <h4>Jarurat AI Assistant</h4>
+          <p>Powered by AI · Responds in Hindi & English</p>
+        </div>
+        <div class="online-dot"></div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg bot">
+          <div class="msg-bubble">Namaste! 🙏 I'm the Jarurat Care AI assistant. I can help you with health FAQs, guide you to the right support, or answer questions about our services. How can I help you today?</div>
+          <div class="msg-time">Just now</div>
+        </div>
+      </div>
+
+      <div class="quick-chips">
+        <div class="chip" onclick="sendQuick('How do I find a volunteer near me?')">Find a volunteer</div>
+        <div class="chip" onclick="sendQuick('What documents do I need to register?')">Documents needed</div>
+        <div class="chip" onclick="sendQuick('Is the service free?')">Is it free?</div>
+        <div class="chip" onclick="sendQuick('I need urgent medicine help')">Urgent medicine</div>
+      </div>
+
+      <div class="chat-input-row">
+        <input class="chat-input" id="chatInput" type="text" placeholder="Type your question in English or Hindi…" onkeydown="if(event.key==='Enter')sendMessage()" />
+        <button class="chat-send" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <p style="margin-top:1rem; font-size:0.82rem; color:var(--text-muted);">⚠️ This AI provides general guidance only. For medical emergencies, call 112 or visit the nearest hospital.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Jarurat Care</strong> — Bridging the Healthcare Gap Across India<br>
+  contact@jaruratcare.org · +91 80 1234 5678 · Bengaluru, Karnataka<br><br>
+  <span style="opacity:0.5; font-size:0.78rem;">This is a concept prototype built for the Jarurat Care internship assignment.</span>
+</footer>
+
+<div id="toast">✅ Form submitted! We'll reach out within 24 hours.</div>
+
+<script>
+  // --- TAB SWITCHER ---
+  function setTab(name) {
+    ['patient','volunteer','contact'].forEach(t => {
+      document.getElementById('tab-'+t).classList.toggle('active', t===name);
+      document.getElementById('pane-'+t).classList.toggle('active', t===name);
+    });
+    document.getElementById('register').scrollIntoView({behavior:'smooth'});
+  }
+
+  // --- FORM SUBMIT ---
+  function handleSubmit(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+    e.target.reset();
+  }
+
+  // --- AI CHATBOT ---
+  const faqs = {
+    "volunteer": "To find a volunteer near you, register as a patient using the form above and select your city. Our coordinator will match you with a nearby volunteer within 24 hours. 🤝",
+    "document": "For patient registration, you'll need a valid ID (Aadhaar/Voter ID), address proof, and any relevant medical documents. Volunteers need ID proof and a brief background on their availability.",
+    "free": "Yes! All basic support services at Jarurat Care — including volunteer matching, health guidance, and tele-consultations — are completely free for patients. 💚",
+    "urgent": "For urgent medicine needs, please call our helpline at +91 80 1234 5678 immediately. You can also use our form above and select 'Medicine / pharmacy help'. We treat urgent cases on priority.",
+    "register": "You can register using the form just above this chat! Choose your role — Patient, Volunteer, or General Contact — fill in your details, and we'll be in touch within 24 hours.",
+    "contact": "You can reach us at contact@jaruratcare.org or call +91 80 1234 5678 (Mon–Sat, 9am–7pm). For emergencies, please call 112.",
+    "hospital": "We can help you find nearby hospitals, arrange transport, or connect you with a patient navigator volunteer. Please register above and we'll assist you!",
+    "doctor": "We offer free tele-consultation sessions with empanelled doctors. Register as a patient above and select 'Doctor consultation' as your support type.",
+    "default": "Thank you for your question! Our team will be able to give you the most accurate guidance. Please register using the form above or call us at +91 80 1234 5678. You can also email contact@jaruratcare.org. 🙏"
+  };
+
+  function getReply(msg) {
+    const m = msg.toLowerCase();
+    if (m.includes('volunteer') || m.includes('help near')) return faqs.volunteer;
+    if (m.includes('document') || m.includes('register') || m.includes('sign up')) return faqs.document;
+    if (m.includes('free') || m.includes('cost') || m.includes('charge') || m.includes('pay')) return faqs.free;
+    if (m.includes('urgent') || m.includes('medicine') || m.includes('medic')) return faqs.urgent;
+    if (m.includes('hospital') || m.includes('transport')) return faqs.hospital;
+    if (m.includes('doctor') || m.includes('consult') || m.includes('tele')) return faqs.doctor;
+    if (m.includes('contact') || m.includes('phone') || m.includes('email')) return faqs.contact;
+    return faqs.default;
+  }
+
+  function appendMsg(text, role) {
+    const box = document.getElementById('chatMessages');
+    const d = document.createElement('div');
+    d.className = 'msg ' + role;
+    const now = new Date().toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'});
+    d.innerHTML = `<div class="msg-bubble">${text}</div><div class="msg-time">${now}</div>`;
+    box.appendChild(d);
+    box.scrollTop = box.scrollHeight;
+    return d;
+  }
+
+  function showTyping() {
+    const box = document.getElementById('chatMessages');
+    const d = document.createElement('div');
+    d.className = 'msg bot'; d.id = 'typing-indicator';
+    d.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
+    box.appendChild(d);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function removeTyping() {
+    const t = document.getElementById('typing-indicator');
+    if (t) t.remove();
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    appendMsg(text, 'user');
+    showTyping();
+    setTimeout(() => {
+      removeTyping();
+      appendMsg(getReply(text), 'bot');
+    }, 1000 + Math.random() * 600);
+  }
+
+  function sendQuick(text) {
+    document.getElementById('chatInput').value = text;
+    sendMessage();
+  }
+</script>
+</body>
+</html>

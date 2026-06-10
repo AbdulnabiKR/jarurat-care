@@ -1,0 +1,9 @@
+{
+  "name": "jarurat-care",
+  "version": "1.0.0",
+  "description": "Mini Healthcare Support Web App for Jarurat Care NGO",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}
